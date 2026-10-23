@@ -11,6 +11,7 @@
 - [Privacy and terms](Privacy-and-terms)
 - [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)
+- [Feature requests and contributing](Feature-requests-and-contributing)
 
 ---
 
