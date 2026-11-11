@@ -4,7 +4,7 @@
 notifications and settings.
 
 **Does it read my usage from Anthropic's servers?** No. It makes no network requests to Anthropic (its only network use is the update check against GitHub, and only if you allow it). It only uses the
-numbers Claude Code gives its own status line, so a profile with no running session shows "unknown".
+numbers Claude Code gives its own status line, so a profile with no running session shows "unknown". A profile no session has reported on for 6 hours (or any profile, when you click Refresh / run `sessionhopper refresh`) is checked with one tiny `claude -p` on Haiku, which prints the same numbers.
 
 **Does it move sessions on its own?** Only if you turn on **Move without asking** (off by default).
 Otherwise every move is your click or command. **Park before paid usage** only ever ends a session (and
