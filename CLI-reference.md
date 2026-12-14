@@ -36,6 +36,8 @@ sessionhopper plugins status | sync | <claude plugin args…>   run once on the 
 sessionhopper profiles pause <name> <30m|2h|1d|forever|5h-reset|weekly-reset> | profiles unpause <name>
                                           a paused profile counts as full: nothing starts or moves there, its sessions
                                           move off at turn end
+sessionhopper profiles weekly-block <name> <percent>|off|default  hold this profile once its weekly usage reaches the
+                                          percent: never picked until the window resets (config weekly-block; off = never)
 sessionhopper profiles priority <name> <n>|default  lower is preferred (Claude 1, API keys 10); equal priorities
                                           don't trade places before a limit; a freed-up better one is moved back to
 sessionhopper profiles extra <name> on|off|default [--priority <n>|default]
@@ -55,7 +57,7 @@ sessionhopper mcp share on|off <profile...>  share one MCP login store between p
                                           setup-token; /login and /logout are off there (see Shared MCP logins)
 sessionhopper mcp status | mcp store <dir>|default  which profiles share, what the store holds (names only)
 sessionhopper alerts [status]             which alerts go where: Mac pop-up and/or ntfy, per profile
-sessionhopper alerts set <profile|all> <switch|no-room|usage-warning|usage-critical|paid|warmup|guard|all> [mac on|off]
+sessionhopper alerts set <profile|all> <switch|no-room|usage-warning|usage-critical|paid|warmup|guard|memory|all> [mac on|off]
                         [ntfy on|off] [active-only on|off]
 sessionhopper alerts ntfy <server url> [<topic>] | ntfy off | ntfy token < file | ntfy fallback < file
                                           topic on stdin keeps a public one out of shell history; off also forgets
@@ -83,7 +85,7 @@ sessionhopper shell [install|remove|status] [--shell zsh|bash|fish|tcsh] [--forc
                                           one marked `alias claude=… shim` line in your shell's startup file
 sessionhopper shell link-shim             ~/.local/bin/sessionhopper-shim for cmux / JetBrains
 sessionhopper plugin [install|status] [--profile X]  the agents-session-hopper skill in every profile
-sessionhopper config [suggest N|park-at N|park on|off|auto-move on|off|move-now on|off|wait on|off
+sessionhopper config [suggest N|park-at N|weekly-block N|off|park on|off|auto-move on|off|move-now on|off|wait on|off
                       |gateway last|order|manual|on-switch "<command>"|off|on-wake "<command>"|off|guard on|off|guard-idle <min>]  when API-key profiles are used
                       (default: last); a command run on every move, limit stop and park; one the menu-bar
                       app runs 10 s after the Mac wakes
@@ -94,9 +96,9 @@ sessionhopper delegate [--model M] [-P a,b] [--here] "<task>" [-- <claude args>]
 sessionhopper config prompt [--file F | --reset]  the prompt a cut-off session resumes with
 sessionhopper version | --version | -v    this tool's version (does not start claude)
 sessionhopper log [-n 20] [--json]        the switch log (types: switch, run, park, limit, login, suggest, queued, cancelled, stalled,
-                                          relaunch_failed, extra, warmup)
+                                          relaunch_failed, extra, warmup, memory)
 sessionhopper doctor                      check claude (2.1.145+), logins, shared history, thresholds,
-                                          sessions running without sessionhopper
+                                          sessions running without sessionhopper, sessions whose process holds too much memory
 sessionhopper install-hooks --profile X   report usage from sessions started without sessionhopper
 sessionhopper uninstall-hooks --profile X undo install-hooks
 sessionhopper shim [claude args...]       for cmux/IDEs: interactive runs are supervised, the rest
