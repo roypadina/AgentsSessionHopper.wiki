@@ -128,6 +128,7 @@ command) follows Claude Code's own resume hint: see [How it works](How-it-works#
   `switch <profile> --session <id>` moves it now. `wait off` exits with code 2 as before.
 - `hold` keeps a session on its profile: no park, no automatic move. A move you confirm still happens.
   Past 100% Claude Code bills extra usage if the account allows it. A hold lasts until the session ends.
+  A held session is still asked, near the limit for example; on a paused API-key profile only a limit stop asks.
 - `--hold <profile>` starts (or resumes) a session on that profile even when it is full or paused, and holds it
   there. A parked session prints the matching command. `hold off` lets the rules act again.
 - A profile that is not logged in is never picked, and `status` / `profiles list` show it as
